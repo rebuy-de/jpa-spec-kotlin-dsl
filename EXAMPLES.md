@@ -143,22 +143,23 @@ repository.findAll(activeUsers)
 
 ### Inclusion
 
-Check if a property's value matches a given value using the IN clause:
+Check if a property's value matches a given value using the IN clause.
+`contains` is available as an alias for `` `in` ``, avoiding the need for backticks:
 
 ```kotlin
 // Check if age is in a specific value
 val usersAge25 = User::age.`in`(25)
-val usersAge30 = User::age.`in`(30)
+val usersAge30 = User::age.contains(30)
 
 // Works with any property type
-val adminOrManagerRole = User::role.`in`(listOf("ADMIN", "MANAGER"))
+val adminOrManagerRole = User::role.contains(listOf("ADMIN", "MANAGER"))
 val specificEmail = User::email.`in`("john@example.com")
-val activeStatus = User::isActive.`in`(true)
+val activeStatus = User::isActive.contains(true)
 
 repository.findAll(usersAge25)
 
 // Combining with other operations
-val activeAdminsOrManagers = User::isActive.`in`(true) and User::role.`in`(listOf("ADMIN", "MANAGER"))
+val activeAdminsOrManagers = User::isActive.contains(true) and User::role.contains(listOf("ADMIN", "MANAGER"))
 
 repository.findAll(activeAdminsOrManagers)
 ```
@@ -334,8 +335,8 @@ val noEmail = (Organisation::contactInfo / ContactInfo::email).isNull()
 val active = (Organisation::addressInfo / AddressInfo::isActive).isTrue()
 val inactive = (Organisation::addressInfo / AddressInfo::isActive).isFalse()
 
-// Inclusion
-val specificStreet = (Organisation::addressInfo / AddressInfo::street).`in`("Main Street")
+// Inclusion (contains is an alias for `in`)
+val specificStreet = (Organisation::addressInfo / AddressInfo::street).contains("Main Street")
 
 // Collection
 val emptyDepartments = (Persona::organisation / Organisation::departments).isEmpty()

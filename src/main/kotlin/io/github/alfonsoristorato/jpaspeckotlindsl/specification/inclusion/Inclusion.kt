@@ -30,3 +30,23 @@ fun <ROOT : Any, PROP> NestedProperty<ROOT, PROP>.`in`(value: PROP): Specificati
     Specification { root, _, criteriaBuilder ->
         `in`(root, criteriaBuilder, value)
     }
+
+/**
+ * Alias for [in] — creates a [Specification] that checks if the property's value is in the given value.
+ *
+ * @receiver [T] – the type of the entity.
+ * @receiver [P] - the type of the property.
+ * @param value – the value to check for inclusion (can be a [Collection]).
+ * @return A [Specification] that checks if the property is in the value.
+ */
+fun <T : Any, P> KProperty1<T, P>.contains(value: P): Specification<T> = `in`(value)
+
+/**
+ * Alias for [in] — creates a [Specification] that checks if the nested property's value is in the given value.
+ *
+ * @receiver [ROOT] – the root entity type.
+ * @receiver [PROP] - the type of the property.
+ * @param value – the value to check for inclusion (can be a [Collection]).
+ * @return A [Specification] that checks if the nested property is in the value.
+ */
+fun <ROOT : Any, PROP> NestedProperty<ROOT, PROP>.contains(value: PROP): Specification<ROOT> = `in`(value)
